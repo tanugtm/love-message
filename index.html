@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me? 💕</title>
+    <style>
+        /* Aapka baaki saara CSS same rahega */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            overflow: hidden; 
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500);
+            height: 100vh; 
+        }
+        
+        .page1 {
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            height: 100vh; text-align: center; z-index: 1000;
+        }
+        .love-text {
+            font-size: 4rem; color: white; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); 
+            margin-bottom: 3rem; animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 70% { transform: scale(1); } 14%, 42% { transform: scale(1.3); }
+        }
+        .yes-btn, .no-btn {
+            padding: 20px 40px; font-size: 1.5rem; border: none; border-radius: 50px; 
+            cursor: pointer; margin: 20px; transition: all 0.3s; font-weight: bold; text-transform: uppercase;
+        }
+        .yes-btn {
+            background: linear-gradient(45deg, #ff4757, #ff6b9d); color: white; 
+            box-shadow: 0 10px 30px rgba(255,71,87,0.4);
+        }
+        .no-btn {
+            background: linear-gradient(45deg, #57606f, #747d8c); color: white;
+            position: relative;
+        }
+        .yes-btn:hover { transform: scale(1.1); box-shadow: 0 15px 40px rgba(255,71,87,0.6); }
+        .no-btn:hover { transform: translateX(100px) !important; }
+
+        .page2 { display: none; height: 100vh; position: relative; overflow: hidden; }
+        
+        .flower {
+            position: absolute; width: 20px; height: 20px; 
+            background: radial-gradient(circle, #ff69b4, #ff1493); border-radius: 50% 20% 50% 20%;
+            animation: fall linear infinite;
+        }
+        .balloon {
+            position: absolute; width: 40px; height: 50px; 
+            background: linear-gradient(45deg, #ff6b9d, #ff8e8e); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatUp 4s linear infinite; cursor: pointer;
+        }
+        .balloon::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 20px; background: #333;
+        }
+        .heart {
+            position: absolute; font-size: 30px; color: #ff4757; 
+            animation: heartFloat 3s linear infinite; cursor: pointer; z-index: 10;
+        }
+        
+        @keyframes fall { 0% { top: -10%; transform: translateX(0) rotate(0deg); } 100% { top: 100vh; transform: translateX(300px) rotate(360deg); } }
+        @keyframes floatUp { 0% { bottom: -10%; transform: translateX(0) scale(0); } 50% { transform: translateX(100px) scale(1); } 100% { bottom: 100vh; transform: translateX(200px) scale(0.8); } }
+        @keyframes heartFloat { 0% { bottom: -10%; transform: scale(0) rotate(-45deg); } 50% { transform: scale(1.2) rotate(10deg); } 100% { bottom: 100vh; transform: scale(1) rotate(-45deg); } }
+
+        .memory-popup {
+            display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); justify-content: center; align-items: center;
+        }
+        .popup-content {
+            background: white; padding: 30px; border-radius: 20px; text-align: center; 
+            max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); animation: popupIn 0.5s ease-out;
+        }
+        .popup-image {
+            width: 200px; height: 200px; border-radius: 20px; margin-bottom: 20px; 
+            border: 8px solid #ff6b9d; box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+            object-fit: cover;
+        }
+        .popup-message {
+            font-size: 1.4rem; color: #333; font-weight: bold; margin-bottom: 20px; line-height: 1.5;
+        }
+        .close-btn {
+            background: #ff4757; color: white; border: none; padding: 12px 30px; 
+            border-radius: 30px; font-size: 1.1rem; cursor: pointer; font-weight: bold;
+        }
+        @keyframes popupIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .music-player { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        .play-btn { background: #ff4757; color: white; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="page1" id="page1">
+        <div class="love-text">Do You Love Me?</div>
+        <button class="yes-btn" onclick="goToPage2()">YES 💕</button>
+        <button class="no-btn" id="noBtn" onclick="noClick()">NO 😢</button>
+    </div>
+
+    <div class="page2" id="page2">
+        <div class="music-player">
+            <button class="play-btn" onclick="toggleMusic()">🎵</button>
+            <audio id="loveSong" loop>
+    <source src="assets/audio/Tere-Naal-Pyar-Ho-Gya-Mp3-Song-.mp3.mp3" type="audio/mpeg">
+</audio>
+        </div>
+
+        <div class="memory-popup" id="memoryPopup">
+            <div class="popup-content">
+                <img id="popupImage" class="popup-image" src="">
+                <div id="popupMessage" class="popup-message"></div>
+                <button class="close-btn" onclick="closePopup()">NEXT MEMORY 💖</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMemory = 0;
+        
+        // Memories Array
+        const memories = [
+
+    { 
+        image: "https://i.ibb.co/W4ZsLQKy/img4.jpg",
+        message: '💕 Pehli nazar mein hi dil de diya tha tumhe! Ye moment hamesha yaad rahega ❤️' 
+    },
+    { 
+        image:  "https://i.ibb.co/fYWwHGGy/img3.jpg",
+        message: '🌹 Tumhare saath har pal ek sapna hai! Tum meri zindagi ho 💖' 
+    },
+    { 
+        image:   "https://i.ibb.co/CxtwxMT/img2.jpg",
+        message: '💖 Tum meri zindagi ki sabse khoobsurat yaad ho! I love you forever ✨' 
+    },
+    { 
+        image:   "https://i.ibb.co/ZzTcXks2/img1.jpg",
+        message: '✨ Tumhare bina adhura sa lagta hun main! Tum meri jaan ho baby 😍' 
+    },
+    { 
+        image: "https://i.ibb.co/GvDbkxRY/images7.jpg",
+        message: '🌟 Tumhari muskaan meri duniya roshan karti hai! Tum meri khushi ho 💕' 
+    },
+    { 
+        image: "https://i.ibb.co/4Z6Lg7QK/image6.jpg",
+        message: '💫 Tumhare saath har din ek nayi kahani hai jo main hamesha yaad rakhunga! I love you endlessly ❤️' 
+    },
+    { 
+        image:  "https://i.ibb.co/zWVKSp3m/image-5.jpg" ,
+        message: '🌈 Tum meri zindagi ke sabse rangin pal ho! Tumhare saath har lamha ek nayi khushi hai 💖' 
+    }
+];
+
+        function goToPage2() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            
+            // Audio play handle
+            const audio = document.getElementById('loveSong');
+            audio.play().catch(e => console.log("Audio play blocked by browser. Click the 🎵 button."));
+            
+            startCelebration();
+            // Pehla popup 1 second baad
+            setTimeout(showMemoryPopup, 1000); 
+        }
+
+        function noClick() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = Math.random() * 80 + 'vw';
+            noBtn.style.top = Math.random() * 80 + 'vh';
+        }
+
+        function startCelebration() {
+            setInterval(createFlower, 200);
+            for(let i = 0; i < 20; i++) setTimeout(() => createBalloon(), i * 200);
+            setInterval(createHeart, 1500);
+        }
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('page2').appendChild(flower);
+            setTimeout(() => flower.remove(), 7000);
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 80 + '%';
+            balloon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('page2').appendChild(balloon);
+            balloon.onclick = () => { balloon.style.opacity = 0; setTimeout(() => balloon.remove(), 300); };
+            setTimeout(() => balloon.remove(), 7000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 80 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('page2').appendChild(heart);
+            heart.onclick = () => { heart.style.opacity = 0; setTimeout(() => heart.remove(), 300); };
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        function showMemoryPopup() {
+            if(currentMemory < memories.length) {
+                const popup = document.getElementById('memoryPopup');
+                const popupImg = document.getElementById('popupImage');
+                const popupMsg = document.getElementById('popupMessage');
+                
+                popupImg.src = memories[currentMemory].image;
+                popupMsg.textContent = memories[currentMemory].message;
+                popup.style.display = 'flex';
+            } else {
+                // Agar saari memories khatam ho jayein
+                alert("That's all for now! I Love You! ❤️");
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('memoryPopup').style.display = 'none';
+            currentMemory++;
+            
+            if(currentMemory < memories.length) {
+                // FIXED: Agla popup exactly 1 second (1000ms) ke baad aayega
+                setTimeout(showMemoryPopup, 1000); 
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('loveSong');
+            audio.paused ? audio.play() : audio.pause();
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+<!-- 
+ "https://i.ibb.co/zWVKSp3m/image-5.jpg" 
+ "https://i.ibb.co/4Z6Lg7QK/image6.jpg"
+ "https://i.ibb.co/GvDbkxRY/images7.jpg"
+ "https://i.ibb.co/ZzTcXks2/img1.jpg"
+ "https://i.ibb.co/CxtwxMT/img2.jpg"
+ "https://i.ibb.co/fYWwHGGy/img3.jpg"
+ "https://i.ibb.co/W4ZsLQKy/img4.jpg" -->
